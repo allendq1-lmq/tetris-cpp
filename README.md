@@ -30,16 +30,12 @@ Game **Tetris** viết bằng C++ trên Windows Console, hỗ trợ chuẩn xoay
 
 ## Biên dịch & chạy Unit Test thủ công
 ```bat
-build.bat
+scripts\build.bat
 ```
 
 ## Cấu trúc dự án
-- `main.cpp` — Điểm vào chương trình & vòng lặp chính
-- `game_state.h` / `game_state.cpp` — Quản lý trạng thái game (`LANGUAGE`, `MENU`, `PLAYING`, `PAUSED`, `GAMEOVER`)
-- `tetromino.h` / `tetromino.cpp` — 7 khối chuẩn, xoay 90° SRS, Wall Kick, 7-Bag Random
-- `game_logic.h` / `game_logic.cpp` — Kiểm tra va chạm, khóa khối, xóa hàng, tính điểm
-- `renderer.h` / `renderer.cpp` — Giao diện Console 3 cột, song ngữ Việt/Anh, khử giật màn hình
-- `input_audio.h` / `input_audio.cpp` — Điều khiển phím, lưu/đọc High Score, âm thanh `Beep()`
-- `assets/` — Icon logo Tetris (`tetris.ico`, `tetris.rc`)
 - `play.bat` — Tự động build, tạo icon Desktop và mở game
-- `tests/` — Unit test cho logic va chạm, xóa hàng và xoay SRS
+- `src/` — Mã nguồn C++ chính (`main.cpp`, `game_state.*`, `game_logic.*`, `tetromino.*`, `renderer.*`, `input_audio.*`)
+- `assets/` — Icon logo Tetris (`tetris.ico`, `tetris.rc`)
+- `scripts/` — Script biên dịch (`build.bat`)
+- `tests/` — Unit test cho logic va chạm, xóa hàng và xoay SRS (`test_tetris.cpp`)

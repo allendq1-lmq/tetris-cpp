@@ -1,5 +1,5 @@
-#include "../game_logic.h"
-#include "../tetromino.h"
+#include "../src/game_logic.h"
+#include "../src/tetromino.h"
 
 #include <array>
 #include <cstdlib>

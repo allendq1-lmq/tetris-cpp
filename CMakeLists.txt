@@ -6,12 +6,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 set(TETRIS_SOURCES
-    main.cpp
-    game_state.cpp
-    game_logic.cpp
-    tetromino.cpp
-    renderer.cpp
-    input_audio.cpp
+    src/main.cpp
+    src/game_state.cpp
+    src/game_logic.cpp
+    src/tetromino.cpp
+    src/renderer.cpp
+    src/input_audio.cpp
 )
 
 if(WIN32)
@@ -19,12 +19,14 @@ if(WIN32)
 endif()
 
 add_executable(tetris ${TETRIS_SOURCES})
+target_include_directories(tetris PRIVATE src)
 
 add_executable(test_tetris
     tests/test_tetris.cpp
-    game_logic.cpp
-    tetromino.cpp
+    src/game_logic.cpp
+    src/tetromino.cpp
 )
+target_include_directories(test_tetris PRIVATE src)
 
 if(MSVC)
     target_compile_options(tetris PRIVATE /W4)

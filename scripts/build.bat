@@ -1,5 +1,6 @@
 @echo off
 setlocal
+cd /d "%~dp0\.."
 
 if not exist build mkdir build
 
@@ -12,9 +13,9 @@ if %ERRORLEVEL%==0 (
         windres assets\tetris.rc -O coff -o build\tetris_res.o
         if %ERRORLEVEL%==0 set RES_OBJ=build\tetris_res.o
     )
-    g++ -std=c++17 -Wall -Wextra -Wpedantic -O2 main.cpp game_state.cpp game_logic.cpp tetromino.cpp renderer.cpp input_audio.cpp %RES_OBJ% -o build\tetris.exe
+    g++ -std=c++17 -Wall -Wextra -Wpedantic -O2 -Isrc src\main.cpp src\game_state.cpp src\game_logic.cpp src\tetromino.cpp src\renderer.cpp src\input_audio.cpp %RES_OBJ% -o build\tetris.exe
     if %ERRORLEVEL% neq 0 exit /b %ERRORLEVEL%
-    g++ -std=c++17 -Wall -Wextra -Wpedantic -O2 tests\test_tetris.cpp game_logic.cpp tetromino.cpp -o build\test_tetris.exe
+    g++ -std=c++17 -Wall -Wextra -Wpedantic -O2 -Isrc tests\test_tetris.cpp src\game_logic.cpp src\tetromino.cpp -o build\test_tetris.exe
     if %ERRORLEVEL% neq 0 exit /b %ERRORLEVEL%
     echo [TEST] Chay unit test...
     build\test_tetris.exe
@@ -30,9 +31,9 @@ if %ERRORLEVEL%==0 (
         windres assets\tetris.rc -O coff -o build\tetris_res.o
         if %ERRORLEVEL%==0 set RES_OBJ=build\tetris_res.o
     )
-    clang++ -std=c++17 -Wall -Wextra -Wpedantic -O2 main.cpp game_state.cpp game_logic.cpp tetromino.cpp renderer.cpp input_audio.cpp %RES_OBJ% -o build\tetris.exe
+    clang++ -std=c++17 -Wall -Wextra -Wpedantic -O2 -Isrc src\main.cpp src\game_state.cpp src\game_logic.cpp src\tetromino.cpp src\renderer.cpp src\input_audio.cpp %RES_OBJ% -o build\tetris.exe
     if %ERRORLEVEL% neq 0 exit /b %ERRORLEVEL%
-    clang++ -std=c++17 -Wall -Wextra -Wpedantic -O2 tests\test_tetris.cpp game_logic.cpp tetromino.cpp -o build\test_tetris.exe
+    clang++ -std=c++17 -Wall -Wextra -Wpedantic -O2 -Isrc tests\test_tetris.cpp src\game_logic.cpp src\tetromino.cpp -o build\test_tetris.exe
     if %ERRORLEVEL% neq 0 exit /b %ERRORLEVEL%
     echo [TEST] Chay unit test...
     build\test_tetris.exe
@@ -48,9 +49,9 @@ if %ERRORLEVEL%==0 (
         rc /nologo /fo build\tetris.res assets\tetris.rc
         if %ERRORLEVEL%==0 set RES_OBJ=build\tetris.res
     )
-    cl /std:c++17 /W4 /EHsc /O2 main.cpp game_state.cpp game_logic.cpp tetromino.cpp renderer.cpp input_audio.cpp %RES_OBJ% /Fe:build\tetris.exe /Fo:build\
+    cl /std:c++17 /W4 /EHsc /O2 /Isrc src\main.cpp src\game_state.cpp src\game_logic.cpp src\tetromino.cpp src\renderer.cpp src\input_audio.cpp %RES_OBJ% /Fe:build\tetris.exe /Fo:build\
     if %ERRORLEVEL% neq 0 exit /b %ERRORLEVEL%
-    cl /std:c++17 /W4 /EHsc /O2 tests\test_tetris.cpp game_logic.cpp tetromino.cpp /Fe:build\test_tetris.exe /Fo:build\
+    cl /std:c++17 /W4 /EHsc /O2 /Isrc tests\test_tetris.cpp src\game_logic.cpp src\tetromino.cpp /Fe:build\test_tetris.exe /Fo:build\
     if %ERRORLEVEL% neq 0 exit /b %ERRORLEVEL%
     echo [TEST] Chay unit test...
     build\test_tetris.exe

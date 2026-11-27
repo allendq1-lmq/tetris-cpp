@@ -4,7 +4,7 @@ cd /d "%~dp0"
 
 if not exist "build\tetris.exe" (
     echo [SETUP] Dang bien dich Tetris...
-    call build.bat
+    call scripts\build.bat
     if %ERRORLEVEL% neq 0 (
         echo [LOI] Khong the bien dich game. Vui long kiem tra lai trinh bien dich C++.
         pause
